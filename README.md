@@ -1,56 +1,46 @@
 # 🍱 Bento Startpage
 
-Startpage personal estilo **Bento Grid**: reloj, temporizador (Pomodoro), notas rápidas con autoguardado, enlaces favoritos y búsqueda multi-motor. 100% estática — sin backend ni dependencias.
+Panel personal de productividad con diseño **Bento Grid**. Reúne en una sola vista un reloj, herramientas para organizar tareas y notas, búsqueda web y utilidades para el día a día. Funciona directamente en el navegador, sin cuentas, servidor ni dependencias externas.
 
-![HTML](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)
-![CSS](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)
-![JS](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
+## ✨ Qué incluye
 
-## ✨ Funcionalidades
+### Reloj y tiempo
 
-- ⏰ **Reloj + fecha** con barra de progreso del día
-- ⏱️ **Temporizador** con presets, tiempo personalizado, anillo de progreso, alarma sonora y persistencia (no se desincroniza con la pestaña en segundo plano ni al recargar)
-- 📝 **Notas rápidas** con autoguardado y deshacer
-- 🔗 **Enlaces favoritos** editables (añadir, eliminar, reordenar)
-- 🔍 **Búsqueda** con selector de motor personalizable
-- 💾 Todo se guarda en `localStorage` (sin cuentas ni servidores)
+- **Reloj y fecha:** muestra la hora con segundos y la fecha en español. Puedes alternar entre formato de 12 y 24 horas, elegir la hora local o GMT y activar una campanada cada hora.
+- **Temporizador:** incluye duraciones rápidas de 1, 5, 10, 15, 25, 45 y 60 minutos, además de una duración personalizada. Permite iniciar, pausar y reiniciar; el anillo indica el tiempo restante y suena una alarma al terminar. El estado se conserva si recargas o dejas la pestaña en segundo plano.
+- **Progreso del día:** visualiza cuánto ha transcurrido del día y cuánto queda. Puedes configurar el horario de sueño y decidir si se excluye del tiempo restante.
+- **Progreso del año:** muestra el avance del año y el de cada mes, agrupado por trimestre.
+
+### Organización personal
+
+- **Notas rápidas:** escribe texto con autoguardado, copia las notas o bórralas. Al borrarlas puedes deshacer la acción desde el aviso.
+- **Lista de tareas:** añade tareas, márcalas como completadas, filtra todas, pendientes o completadas y elimina las tareas finalizadas. El contador muestra cuántas están completas.
+
+### Búsqueda y utilidades
+
+- **Búsqueda web:** busca en Google, YouTube, GitHub, Wikipedia o Stack Overflow. Puedes elegir un buscador, añadir buscadores propios mediante una URL con `%s` como marcador de la consulta y volver a ejecutar búsquedas recientes.
+- **Herramientas de texto:** convierte el texto a mayúsculas, minúsculas, formato de título, `snake_case` o texto plano; también permite codificarlo en Base64 y limpiar espacios. El resultado se puede copiar.
+- **Notas de audio:** graba audio con el micrófono del dispositivo y permite reproducir las grabaciones durante la sesión actual o borrar la lista. El navegador solicitará permiso para usar el micrófono.
+- **Calculadora:** resuelve operaciones básicas con paréntesis y potencias.
+
+## 💾 Datos y privacidad
+
+Las preferencias, notas de texto, tareas, buscadores y búsquedas recientes se guardan en el almacenamiento local del navegador (`localStorage`); no se envían a un servidor. Las grabaciones de audio se mantienen disponibles solo durante la sesión actual del navegador; al recargar, se conserva la información de la lista, pero no el archivo de audio grabado.
 
 ## 🚀 Uso local
 
-Abre `index.html` directamente en el navegador, o sirve la carpeta:
+Abre `index.html` directamente en un navegador. También puedes iniciar un servidor local desde la carpeta del proyecto:
 
 ```bash
 python3 -m http.server 8080
-# → http://localhost:8080
 ```
 
-## 🌐 Publicar en GitHub Pages
+Después visita `http://localhost:8080`.
 
-Este repositorio ya incluye el workflow listo en `.github/workflows/deploy.yml`.
-
-1. Sube el repo a GitHub.
-2. Ve a **Settings → Pages** y en *Build and deployment* selecciona **Source: GitHub Actions**.
-3. Haz push a la rama `main` (o ejecuta el workflow manualmente desde **Actions → Deploy GitHub Pages → Run workflow**).
-4. Tu sitio quedará en `https://<tu-usuario>.github.io/<repo>/`.
-
-### Alternativa manual (rama `gh-pages`)
-
-```bash
-git checkout --orphan gh-pages
-git add index.html styles.css script.js
-git commit -m "Deploy"
-git push origin gh-pages
-```
-
-Luego en **Settings → Pages** elige *Source: Deploy from a branch* → rama `gh-pages` / `/ (root)`.
-
-## 📁 Estructura
+## 📁 Archivos principales
 
 ```
-├── index.html      # Estructura (Bento grid)
-├── styles.css      # Estilos y tema oscuro
-├── script.js       # Lógica de los widgets
-└── .github/workflows/deploy.yml  # Despliegue automático a GitHub Pages
+├── index.html   # Contenido y estructura del panel
+├── styles.css   # Diseño adaptable y estilos visuales
+└── script.js    # Reloj, temporizador y lógica de las herramientas
 ```
-
-> 💡 Al ser una página estática sin rutas absolutas, funciona tanto desde la raíz como desde una subcarpeta (`/repo/`).
