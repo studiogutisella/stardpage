@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local Startpage — Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="dashboard">
+    <section class="col col-left">
+      <!-- Widget 1: Reloj -->
+      <article class="card clock-card">
+        <div class="clock-actions">
+          <button class="icon-btn" id="btn-chime" title="Campanada horaria" aria-label="Activar campanada horaria">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </button>
+          <button class="icon-btn" id="btn-clock-format" title="Alternar formato 12h / 24h" aria-label="Alternar formato 12h o 24h">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+          </button>
+        </div>
+        <div class="clock-time" id="clock-display">1:57<span class="clock-seconds">:42</span><span class="clock-ampm">PM</span></div>
+        <div class="clock-date" id="date-display">Miércoles, 23 de diciembre</div>
+        <div class="tz-group" role="group" aria-label="Zona horaria">
+          <button class="tz-pill" data-tz="GMT"><span class="dot"></span>GMT</button>
+          <button class="tz-pill active" data-tz="local"><span class="dot"></span>local</button>
+        </div>
+      </article>
+
+      <!-- Widget 2: Temporizador -->
+      <article class="card timer-card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M12 2v3"/></svg>
+            Temporizador
+          </h2>
+          <svg width="20" height="20" viewBox="0 0 24 24" style="transform: rotate(-90deg);">
+            <circle cx="12" cy="12" r="9" fill="none" stroke="#272a3a" stroke-width="2.5"></circle>
+            <circle id="timer-ring" cx="12" cy="12" r="9" fill="none" stroke="#2dd4bf" stroke-width="2.5" stroke-dasharray="56.55" stroke-dashoffset="0" stroke-linecap="round"></circle>
+          </svg>
+        </div>
+        <div class="timer-display" id="timer-display">25:00</div>
+        <div class="timer-presets">
+          <button class="preset-pill" data-mins="1">1m</button>
+          <button class="preset-pill" data-mins="5">5m</button>
+          <button class="preset-pill" data-mins="10">10m</button>
+          <button class="preset-pill" data-mins="15">15m</button>
+          <button class="preset-pill active" data-mins="25">25m</button>
+          <button class="preset-pill" data-mins="45">45m</button>
+          <button class="preset-pill" data-mins="60">60m</button>
+        </div>
+        <div class="timer-custom-row">
+          <input type="number" class="timer-custom-input" id="custom-mins" min="0" max="999" placeholder="Min" aria-label="Minutos personalizados" />
+          <span style="color:var(--text-muted);font-weight:700;">:</span>
+          <input type="number" class="timer-custom-input" id="custom-secs" min="0" max="59" placeholder="Seg" aria-label="Segundos personalizados" />
+          <button type="button" class="timer-custom-btn" id="btn-set-custom-timer">Fijar</button>
+        </div>
+        <div class="timer-controls">
+          <button class="btn-circle btn-play-main" id="timer-toggle" title="Iniciar / Pausar" aria-label="Iniciar o pausar temporizador">
+            <svg id="timer-play-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </button>
+          <button class="btn-circle btn-reset-main" id="timer-reset" title="Reiniciar" aria-label="Reiniciar temporizador">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+        </div>
+      </article>
+
+      <!-- Widget 3: Progreso del Día y del Año -->
+      <article class="card progress-card">
+        <div>
+          <div class="card-header" style="margin-bottom:6px;">
+            <h2 class="card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+              Progreso del Día
+            </h2>
+            <button class="icon-btn" id="btn-sleep-toggle" title="Configurar horas de sueño" aria-label="Configurar horas de sueño">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+          </div>
+
+          <div class="sleep-config-bar" id="sleep-config-bar">
+            <div class="sleep-config-row">
+              <label class="sleep-check-label">
+                <input type="checkbox" id="sleep-enabled" checked />
+                Franja sueño
+              </label>
+              <div style="display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;">
+                <span class="sleep-time-group" aria-label="Hora de dormir (12h)">
+                  <select class="sleep-select" id="sleep-start-h" aria-label="Hora dormir"></select>:
+                  <select class="sleep-select" id="sleep-start-m" aria-label="Minutos dormir"></select>
+                  <select class="sleep-select" id="sleep-start-p" aria-label="AM/PM dormir">
+                    <option value="AM">AM</option>
+                    <option value="PM" selected>PM</option>
+                  </select>
+                </span>
+                <span>a</span>
+                <span class="sleep-time-group" aria-label="Hora de despertar (12h)">
+                  <select class="sleep-select" id="sleep-end-h" aria-label="Hora despertar"></select>:
+                  <select class="sleep-select" id="sleep-end-m" aria-label="Minutos despertar"></select>
+                  <select class="sleep-select" id="sleep-end-p" aria-label="AM/PM despertar">
+                    <option value="AM" selected>AM</option>
+                    <option value="PM">PM</option>
+                  </select>
+                </span>
+              </div>
+            </div>
+            <div class="sleep-config-row">
+              <label class="sleep-check-label">
+                <input type="checkbox" id="sleep-exclude-rem" checked />
+                Descontar horas de sueño del tiempo restante
+              </label>
+            </div>
+          </div>
+
+          <div class="donut-wrapper">
+            <svg viewBox="0 0 130 130">
+              <defs>
+                <linearGradient id="dayGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#8b5cf6" />
+                  <stop offset="50%" stop-color="#3b82f6" />
+                  <stop offset="100%" stop-color="#2dd4bf" />
+                </linearGradient>
+              </defs>
+              <!-- Pista base gruesa -->
+              <circle cx="65" cy="65" r="50" fill="none" stroke="#252836" stroke-width="16" />
+              <!-- Arco de progreso transcurrido -->
+              <circle id="day-donut-arc" cx="65" cy="65" r="50" fill="none" stroke="url(#dayGrad)" stroke-width="16" stroke-dasharray="314.16" stroke-dashoffset="131.6" />
+              <!-- Franja oscura configurada para horas de sueño -->
+              <circle id="day-sleep-arc" cx="65" cy="65" r="50" fill="none" stroke="rgba(9, 11, 17, 0.78)" stroke-width="16.5" stroke-dasharray="104.72 314.16" stroke-dashoffset="0" style="transform-origin: 65px 65px;" />
+              <!-- Separadores de las 24 horas -->
+              <circle cx="65" cy="65" r="50" fill="none" stroke="#1a1c26" stroke-width="17" stroke-dasharray="1.6 11.49" stroke-dashoffset="0.8" />
+            </svg>
+            <div class="donut-label">
+              <span id="day-percent">58.1%</span>
+              <span class="donut-sub-tag" id="sleep-summary-tag">Sueño 11:00 PM–7:00 AM</span>
+            </div>
+          </div>
+          <div class="progress-sub" id="day-sub">13h 57m transcurridos • 9h 03m restantes</div>
+        </div>
+
+        <div class="year-section">
+          <div class="year-title">Progreso del Año</div>
+          <div class="quarters-legend">
+            <span><i class="q-dot" style="background:#8b5cf6"></i>Q1</span>
+            <span><i class="q-dot" style="background:#3b82f6"></i>Q2</span>
+            <span><i class="q-dot" style="background:#2dd4bf"></i>Q3</span>
+            <span><i class="q-dot" style="background:#38bdf8"></i>Q4</span>
+          </div>
+          <div class="year-bar-grid" id="year-bar-grid"></div>
+          <div class="year-months-labels">
+            <span>Ene</span><span>Feb</span><span>Mar</span><span>Abr</span><span>May</span><span>Jun</span>
+            <span>Jul</span><span>Ago</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dic</span>
+          </div>
+          <div class="progress-sub" style="margin-bottom:0" id="year-percent">97.8% transcurrido</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         COLUMNA 2: NOTAS RÁPIDAS Y LISTA DE TAREAS
+         ====================================================================== -->
+    <section class="col col-center">
+      <!-- Widget 4: Notas Rápidas -->
+      <article class="card notes-card">
+        <div class="card-header" style="margin-bottom:8px;">
+          <h2 class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+            Notas Rápidas
+          </h2>
+        </div>
+        <div class="notes-toolbar">
+          <div class="notes-actions-left">
+            <button class="text-action-btn" id="notes-copy">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy All
+            </button>
+            <button class="text-action-btn" id="notes-clear">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+              Clear
+            </button>
+          </div>
+          <div class="autosave-badge" id="autosave-status">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Auto-save active
+          </div>
+        </div>
+        <textarea class="notes-textarea" id="notes-textarea" placeholder="Escribe tus notas rápidas aquí..."></textarea>
+      </article>
+
+      <!-- Widget 5: Lista de Tareas -->
+      <article class="card todos-card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Lista de Tareas
+          </h2>
+        </div>
+        <div class="todos-subtitle" id="todos-stats">3 de 7 completadas</div>
+        <div class="todo-input-wrap">
+          <span class="plus">+</span>
+          <input type="text" class="todo-input" id="todo-input" placeholder="Nueva tarea..." />
+          <span class="kbd-hint">[Enter]</span>
+        </div>
+        <ul class="todo-list" id="todo-list"></ul>
+        <div class="todos-footer">
+          <div class="filter-tabs" role="tablist">
+            <button class="filter-tab active" data-filter="all">Todas</button>
+            <button class="filter-tab" data-filter="pending">Pendientes</button>
+            <button class="filter-tab" data-filter="completed">Completadas</button>
+          </div>
+          <button class="btn-clear-done" id="todos-clear-done">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+            Limpiar hechas
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         COLUMNA 3: BÚSQUEDA, HERRAMIENTAS DE TEXTO, AUDIO Y CALCULADORA
+         ====================================================================== -->
+    <section class="col col-right">
+      <!-- Widget 6: Buscador sin prefijos y configurable -->
+      <article class="card search-card">
+        <form class="search-input-box" id="search-form" autocomplete="off">
+          <select class="search-engine-select" id="search-engine-select" aria-label="Seleccionar buscador"></select>
+          <input type="text" class="search-input" id="search-input" placeholder="Buscar en la web..." />
+        </form>
+        <div class="engines-header-row">
+          <div class="engines-row" id="engines-pills-row"></div>
+          <button type="button" class="icon-btn" id="btn-toggle-engines" title="Configurar buscadores" aria-label="Configurar buscadores">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+        </div>
+        <div class="engine-manager" id="engine-manager">
+          <div class="engine-manager-row">
+            <input type="text" id="new-engine-name" placeholder="Nombre (ej. DuckDuckGo)" />
+            <input type="text" id="new-engine-url" placeholder="URL (ej. https://duckduckgo.com/?q=%s)" />
+            <button type="button" class="timer-custom-btn" id="btn-add-engine">Añadir</button>
+          </div>
+          <div class="engine-custom-tags" id="custom-engines-list"></div>
+        </div>
+        <div class="recent-title">Búsquedas Recientes</div>
+        <ul class="recent-list" id="recent-list"></ul>
+      </article>
+
+      <!-- Widget 7: Herramientas de Texto -->
+      <article class="card text-tools-card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            Herramientas de Texto
+          </h2>
+        </div>
+        <div class="text-tools-pills">
+          <button class="tool-pill" data-tool="upper">MAYÚS</button>
+          <button class="tool-pill" data-tool="lower">minús</button>
+          <button class="tool-pill" data-tool="title">Título</button>
+          <button class="tool-pill" data-tool="snake">snake_case</button>
+          <button class="tool-pill" data-tool="plain">Texto Plano</button>
+          <button class="tool-pill" data-tool="base64">Base64</button>
+          <button class="tool-pill" data-tool="spaces">Limpiar Espacios</button>
+        </div>
+        <div class="tool-output-row">
+          <textarea class="tool-input" id="tool-input" rows="2" placeholder="Escribe o pega texto para transformar..."></textarea>
+          <button class="btn-copy-box" id="tool-copy" title="Copiar resultado" aria-label="Copiar texto transformado">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+        </div>
+      </article>
+
+      <!-- Fila Inferior Derecha: Notas de Audio + Calculadora -->
+      <div class="bottom-split">
+        <!-- Widget 8: Notas de Audio -->
+        <article class="card audio-card">
+          <div>
+            <div class="card-header">
+              <h2 class="card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="10" x2="4" y2="14"/><line x1="8" y1="6" x2="8" y2="18"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="16" y1="8" x2="16" y2="16"/><line x1="20" y1="11" x2="20" y2="13"/></svg>
+                Notas de Audio
+              </h2>
+              <button class="icon-btn" id="audio-clear-all" title="Borrar todas las notas de audio" aria-label="Borrar audios">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+              </button>
+            </div>
+            <button class="btn-record" id="btn-record">
+              <span class="rec-dot"></span>
+              <svg class="mic-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+              <span id="record-label">Grabar</span>
+            </button>
+          </div>
+          <ul class="audio-list" id="audio-list"></ul>
+        </article>
+
+        <!-- Widget 9: Calculadora -->
+        <article class="card calc-card">
+          <div class="card-header" style="margin-bottom:4px;">
+            <h2 class="card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10"/><line x1="12" y1="10" x2="12" y2="10"/><line x1="16" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="8" y2="14"/><line x1="12" y1="14" x2="12" y2="14"/><line x1="16" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="8" y2="18"/><line x1="12" y1="18" x2="12" y2="18"/><line x1="16" y1="18" x2="16" y2="18"/></svg>
+              Calculadora
+            </h2>
+          </div>
+          <div class="calc-display-box">
+            <div class="calc-expr" id="calc-expr"></div>
+            <div class="calc-screen" id="calc-screen">0</div>
+          </div>
+          <div class="calc-grid" id="calc-grid">
+            <button class="calc-btn op" data-action="clear">C</button>
+            <button class="calc-btn op" data-token="(">(</button>
+            <button class="calc-btn op" data-token=")">)</button>
+            <button class="calc-btn op" data-token="/">/</button>
+
+            <button class="calc-btn" data-token="7">7</button>
+            <button class="calc-btn" data-token="8">8</button>
+            <button class="calc-btn" data-token="9">9</button>
+            <button class="calc-btn op" data-token="*">*</button>
+
+            <button class="calc-btn" data-token="4">4</button>
+            <button class="calc-btn" data-token="5">5</button>
+            <button class="calc-btn" data-token="6">6</button>
+            <button class="calc-btn op" data-token="-">-</button>
+
+            <button class="calc-btn" data-token="1">1</button>
+            <button class="calc-btn" data-token="2">2</button>
+            <button class="calc-btn" data-token="3">3</button>
+            <button class="calc-btn op" data-token="+">+</button>
+
+            <button class="calc-btn" data-token="0">0</button>
+            <button class="calc-btn" data-token=".">.</button>
+            <button class="calc-btn op" data-token="^">^</button>
+            <button class="calc-btn eq" data-action="equals">=</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast flotante para notificaciones y deshacer -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toast-msg"></span>
+    <button class="toast-undo" id="toast-undo" style="display:none;">Deshacer</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
