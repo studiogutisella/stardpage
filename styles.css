@@ -1102,7 +1102,6 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 7px;
-      flex: 1;
     }
     .calc-btn {
       background: var(--bg-control);
@@ -1110,7 +1109,8 @@
       color: var(--text-primary);
       font-size: 14.5px;
       font-weight: 500;
-      min-height: 36px;
+      min-height: 42px;
+      height: 44px;
       border-radius: 9px;
       cursor: pointer;
       transition: background 0.12s, transform 0.08s;
@@ -1228,4 +1228,16 @@
   height: 14px;
   border-radius: 3px;
   flex-shrink: 0;
+}
+
+.col-right .text-tools-card {
+  flex: 1;
+}
+.col-right .text-tools-card .tool-output-row {
+  flex: 1;
+  align-items: stretch;
+}
+.col-right .text-tools-card textarea {
+  height: 100%;
+  min-height: 76px;
 }
