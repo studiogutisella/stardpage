@@ -220,7 +220,7 @@
     </section>
 
     <!-- ======================================================================
-         COLUMNA 3: BÚSQUEDA, HERRAMIENTAS DE TEXTO, AUDIO Y CALCULADORA
+         COLUMNA 3: BÚSQUEDA, HERRAMIENTAS DE TEXTO, CONVERSOR Y CALCULADORA
          ====================================================================== -->
     <section class="col col-right">
       <!-- Widget 6: Buscador sin prefijos y configurable -->
@@ -275,27 +275,41 @@
         </div>
       </article>
 
-      <!-- Fila Inferior Derecha: Notas de Audio + Calculadora -->
+      <!-- Fila Inferior Derecha: Conversor de Unidades + Calculadora -->
       <div class="bottom-split">
-        <!-- Widget 8: Notas de Audio -->
-        <article class="card audio-card">
-          <div>
-            <div class="card-header">
-              <h2 class="card-title">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="10" x2="4" y2="14"/><line x1="8" y1="6" x2="8" y2="18"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="16" y1="8" x2="16" y2="16"/><line x1="20" y1="11" x2="20" y2="13"/></svg>
-                Notas de Audio
-              </h2>
-              <button class="icon-btn" id="audio-clear-all" title="Borrar todas las notas de audio" aria-label="Borrar audios">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
-              </button>
-            </div>
-            <button class="btn-record" id="btn-record">
-              <span class="rec-dot"></span>
-              <svg class="mic-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
-              <span id="record-label">Grabar</span>
+        <!-- Widget 8: Conversor de Unidades -->
+        <article class="card converter-card">
+          <div class="card-header" style="margin-bottom:8px;">
+            <h2 class="card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+              Conversor
+            </h2>
+            <button type="button" class="icon-btn" id="conv-copy" title="Copiar valor convertido" aria-label="Copiar resultado">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             </button>
           </div>
-          <ul class="audio-list" id="audio-list"></ul>
+
+          <select class="conv-category-select" id="conv-category" aria-label="Categoría de conversión"></select>
+
+          <div class="conv-params" id="conv-params" style="display:none;"></div>
+
+          <div class="conv-fields">
+            <div class="conv-row">
+              <input type="number" step="any" class="conv-input" id="conv-input-a" aria-label="Valor de origen" placeholder="0" />
+              <select class="conv-unit-select" id="conv-unit-a" aria-label="Unidad de origen"></select>
+            </div>
+
+            <div class="conv-swap-row">
+              <button type="button" class="conv-swap-btn" id="conv-swap" title="Invertir unidades" aria-label="Invertir unidades">⇄</button>
+            </div>
+
+            <div class="conv-row">
+              <input type="number" step="any" class="conv-input" id="conv-input-b" aria-label="Valor convertido" placeholder="0" />
+              <select class="conv-unit-select" id="conv-unit-b" aria-label="Unidad de destino"></select>
+            </div>
+          </div>
+
+          <div class="conv-hint" id="conv-hint"></div>
         </article>
 
         <!-- Widget 9: Calculadora -->
@@ -355,7 +369,7 @@
   <script src="scripts/todos.js" defer></script>
   <script src="scripts/search.js" defer></script>
   <script src="scripts/text-tools.js" defer></script>
-  <script src="scripts/audio-notes.js" defer></script>
+  <script src="scripts/unit-converter.js" defer></script>
   <script src="scripts/calculator.js" defer></script>
 </body>
 </html>

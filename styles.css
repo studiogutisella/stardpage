@@ -738,7 +738,7 @@
     }
 
     /* ==========================================================================
-       COLUMNA 3: BÚSQUEDA, HERRAMIENTAS DE TEXTO, AUDIO Y CALCULADORA
+       COLUMNA 3: BÚSQUEDA, HERRAMIENTAS DE TEXTO, CONVERSOR Y CALCULADORA
        ========================================================================== */
     /* 6. Búsqueda */
     .search-input-box {
@@ -955,7 +955,7 @@
       color: var(--text-primary);
     }
 
-    /* 8. Fila inferior derecha: Audio + Calculadora */
+    /* 8. Fila inferior derecha: Conversor + Calculadora */
     .bottom-split {
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
@@ -963,111 +963,156 @@
       flex: 1;
     }
 
-    /* Notas de Audio */
-    .audio-card {
-      justify-content: flex-start;
-    }
-    .btn-record {
-      background: var(--accent-red);
-      color: #fff;
-      border: none;
-      border-radius: var(--radius-pill);
-      padding: 9px 18px;
-      font-size: 13px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      cursor: pointer;
-      width: 100%;
-      margin: 2px 0 10px;
-      box-shadow: 0 3px 12px rgba(239, 68, 68, 0.35);
-      transition: background 0.15s, transform 0.12s;
-    }
-    .btn-record:hover {
-      background: var(--accent-red-hover);
-    }
-    .btn-record.recording {
-      background: #b91c1c;
-      animation: pulse-rec 1.1s infinite;
-    }
-    .rec-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #fff;
-      display: none;
-    }
-    .btn-record.recording .rec-dot {
-      display: inline-block;
-      animation: blink-dot 0.8s infinite alternate;
-    }
-    .btn-record.recording .mic-icon {
-      display: none;
-    }
-    @keyframes blink-dot {
-      from { opacity: 1; }
-      to { opacity: 0.25; }
-    }
-    @keyframes pulse-rec {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65); }
-      50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
-    }
-    .audio-list {
-      list-style: none;
-      flex: 1;
-      max-height: 220px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding-right: 4px;
-    }
-    .audio-item {
-      display: flex;
-      align-items: center;
+    /* Conversor de Unidades */
+    .converter-card {
       justify-content: space-between;
-      gap: 8px;
-      padding: 4px 2px;
+      gap: 10px;
     }
-    .audio-play-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
+    .conv-category-select,
+    .conv-unit-select,
+    .conv-param-select {
       background: var(--bg-control);
-      border: 1px solid var(--border-subtle);
       color: var(--text-primary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      padding: 7px 9px;
+      outline: none;
       cursor: pointer;
-      flex-shrink: 0;
-      transition: background 0.15s;
+      transition: border-color 0.15s, background 0.15s;
     }
-    .audio-play-btn:hover, .audio-play-btn.playing {
-      background: var(--accent-blue);
+    .conv-category-select {
+      width: 100%;
+      font-weight: 500;
+    }
+    .conv-category-select:focus,
+    .conv-unit-select:focus,
+    .conv-param-select:focus,
+    .conv-input:focus,
+    .conv-param-input:focus {
       border-color: var(--accent-blue);
     }
-    .audio-meta {
+    .conv-params {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 6px 8px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+    .conv-param-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       flex: 1;
       min-width: 0;
     }
-    .audio-name {
-      font-size: 13px;
+    .conv-param-group label {
+      white-space: nowrap;
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+    .conv-param-input {
+      width: 58px;
+      min-width: 0;
+      flex: 1;
+      background: var(--bg-control);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 3px 6px;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+    .conv-param-select {
+      padding: 3px 6px;
+      font-size: 11.5px;
+      border-radius: 6px;
+    }
+    .conv-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .conv-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px;
+      align-items: center;
+    }
+    .conv-input {
+      width: 100%;
+      min-width: 0;
+      background: var(--bg-card-inner);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .conv-input::-webkit-outer-spin-button,
+    .conv-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .conv-input[type=number] {
+      -moz-appearance: textfield;
+    }
+    .conv-unit-select {
+      min-width: 82px;
+      max-width: 104px;
+      padding: 8px 6px;
+      font-size: 12px;
       font-weight: 500;
+    }
+    .conv-swap-row {
+      display: flex;
+      justify-content: center;
+      margin: -2px 0;
+    }
+    .conv-swap-btn {
+      width: 30px;
+      height: 24px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-control);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 13px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, transform 0.12s;
+    }
+    .conv-swap-btn:hover {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #fff;
+    }
+    .conv-swap-btn:active {
+      transform: scale(0.92);
+    }
+    .conv-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+      min-height: 15px;
+      font-variant-numeric: tabular-nums;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-    .audio-date {
-      font-size: 11px;
-      color: var(--text-secondary);
-    }
-    .audio-dur {
-      font-size: 11.5px;
-      color: var(--text-secondary);
-      font-variant-numeric: tabular-nums;
     }
 
     /* Calculadora */
