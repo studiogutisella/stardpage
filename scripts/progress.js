@@ -209,7 +209,13 @@ function updateProgress() {
   const startOfYear = new Date(year, 0, 1);
   const endOfYear = new Date(year + 1, 0, 1);
   const yearRatio = Math.min(1, Math.max(0, (localNow - startOfYear) / (endOfYear - startOfYear)));
-  yearPercentEl.textContent = `${(yearRatio * 100).toFixed(1)}% transcurrido`;
+  const msRemaining = Math.max(0, endOfYear - localNow);
+  const totalDaysRemaining = Math.floor(msRemaining / (1000 * 60 * 60 * 24));
+  const weeksRemaining = Math.floor(totalDaysRemaining / 7);
+  const daysRemaining = totalDaysRemaining % 7;
+  const weeksLabel = weeksRemaining === 1 ? "semana" : "semanas";
+  const daysLabel = daysRemaining === 1 ? "día" : "días";
+  yearPercentEl.textContent = `${(yearRatio * 100).toFixed(1)}% transcurrido • ${weeksRemaining} ${weeksLabel} y ${daysRemaining} ${daysLabel} restantes`;
 
   monthFills.forEach((fill, idx) => {
     const mStart = new Date(year, idx, 1);
